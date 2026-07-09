@@ -139,8 +139,18 @@
         // ============================================
         // ÉTAT DE L'APPLICATION
         // ============================================
+        function getStoredLanguage() {
+            let stored = null;
+            try {
+                stored = localStorage.getItem('plantesShopLanguage');
+            } catch (e) {
+                console.warn('Unable to read language preference from localStorage:', e);
+            }
+            return (stored && CONFIG.languages[stored]) ? stored : CONFIG.defaultLanguage;
+        }
+
         let state = {
-            currentLanguage: localStorage.getItem('plantesShopLanguage') || CONFIG.defaultLanguage,
+            currentLanguage: getStoredLanguage(),
             currentFilter: 'all',
             currentSort: 'popular',
             displayedProducts: 6,
@@ -198,6 +208,9 @@
             document.querySelectorAll('[data-phone-text="true"]').forEach(el => el.textContent = CONTACT_INFO.phone);
             document.querySelectorAll('[data-whatsapp-text="true"]').forEach(el => el.textContent = CONTACT_INFO.whatsapp);
             document.querySelectorAll('[data-email-text="true"]').forEach(el => el.textContent = CONTACT_INFO.email);
+
+            // Signal other scripts that contact details are available on the page.
+            document.dispatchEvent(new Event('contactInfoLoaded'));
         }
 
         // ============================================
@@ -302,8 +315,14 @@
         function openImageModal(thumbnail) {
             const modal = document.getElementById('imageModal');
             const modalImage = document.getElementById('modalImage');
-            
-            currentGallery = Array.from(thumbnail.closest('.image-gallery').querySelectorAll('.gallery-thumbnail'));
+            const gallery = thumbnail.closest('.image-gallery');
+
+            if (!modal || !modalImage || !gallery) {
+                console.warn('Image modal or gallery elements are missing from the DOM.');
+                return;
+            }
+
+            currentGallery = Array.from(gallery.querySelectorAll('.gallery-thumbnail'));
             currentImageIndex = currentGallery.indexOf(thumbnail);
             
             modalImage.src = thumbnail.src;
@@ -313,6 +332,7 @@
 
         function closeImageModal() {
             const modal = document.getElementById('imageModal');
+            if (!modal) return;
             modal.classList.remove('active');
             if (!state.isCartOpen && !state.isMobileMenuOpen) {
                 document.body.style.overflow = '';
@@ -320,13 +340,17 @@
         }
 
         function showPrevImage() {
+            const modalImage = document.getElementById('modalImage');
+            if (!modalImage || !currentGallery || !currentGallery.length) return;
             currentImageIndex = (currentImageIndex - 1 + currentGallery.length) % currentGallery.length;
-            document.getElementById('modalImage').src = currentGallery[currentImageIndex].src;
+            modalImage.src = currentGallery[currentImageIndex].src;
         }
 
         function showNextImage() {
+            const modalImage = document.getElementById('modalImage');
+            if (!modalImage || !currentGallery || !currentGallery.length) return;
             currentImageIndex = (currentImageIndex + 1) % currentGallery.length;
-            document.getElementById('modalImage').src = currentGallery[currentImageIndex].src;
+            modalImage.src = currentGallery[currentImageIndex].src;
         }
 
         // ============================================
@@ -335,22 +359,19 @@
         function checkScroll() {
             const header = document.getElementById('header');
             const backToTop = document.getElementById('backToTop');
-            
-            if (window.scrollY > 100) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
+
+            if (header) {
+                header.classList.toggle('scrolled', window.scrollY > 100);
             }
-            
-            if (window.scrollY > 500) {
-                backToTop.classList.add('visible');
-            } else {
-                backToTop.classList.remove('visible');
+
+            if (backToTop) {
+                backToTop.classList.toggle('visible', window.scrollY > 500);
             }
         }
 
         function toggleMobileMenu() {
             const mobileNav = document.getElementById('mobileNav');
+            if (!mobileNav) return;
             const isOpening = !mobileNav.classList.contains('active');
             
             state.isMobileMenuOpen = isOpening;
@@ -625,6 +646,10 @@
         };
 
         function changeLanguage(lang) {
+            if (!TRANSLATIONS[lang] || !CONFIG.languages[lang]) {
+                console.warn(`Unsupported language requested: "${lang}". Ignoring.`);
+                return;
+            }
             state.currentLanguage = lang;
             saveState();
             updateLanguage();
@@ -738,11 +763,18 @@
         function smoothScroll(e) {
             e.preventDefault();
             const targetId = this.getAttribute('href');
-            if (targetId === '#') return;
-            
-            const targetElement = document.querySelector(targetId);
+            if (!targetId || targetId === '#') return;
+
+            let targetElement = null;
+            try {
+                targetElement = document.querySelector(targetId);
+            } catch (err) {
+                console.warn(`Invalid anchor selector "${targetId}":`, err);
+                return;
+            }
             if (targetElement) {
-                const headerHeight = document.getElementById('header').offsetHeight;
+                const header = document.getElementById('header');
+                const headerHeight = header ? header.offsetHeight : 0;
                 const targetPosition = targetElement.offsetTop - headerHeight;
                 
                 window.scrollTo({
@@ -791,7 +823,11 @@
         }
 
         function saveState() {
-            localStorage.setItem('plantesShopLanguage', state.currentLanguage);
+            try {
+                localStorage.setItem('plantesShopLanguage', state.currentLanguage);
+            } catch (e) {
+                console.warn('Unable to persist language preference to localStorage:', e);
+            }
         }
 
         // ============================================
@@ -838,8 +874,16 @@
             const article = ARTICLES.find(a => a.id === articleId);
             if (!article) return;
 
-            document.getElementById('articleModalTitle').textContent = article.title;
+            const titleEl = document.getElementById('articleModalTitle');
             const body = document.getElementById('articleModalBody');
+            const modal = document.getElementById('articleModal');
+            const overlay = document.getElementById('modalOverlay');
+            if (!titleEl || !body || !modal || !overlay) {
+                console.warn('Article modal elements are missing from the DOM.');
+                return;
+            }
+
+            titleEl.textContent = article.title;
             body.innerHTML = `
                 <img src="${article.image}" alt="${article.title}" class="article-modal-image">
                 <div class="article-modal-meta">
@@ -851,14 +895,16 @@
                 </div>
             `;
             
-            document.getElementById('articleModal').classList.add('active');
-            document.getElementById('modalOverlay').classList.add('active');
+            modal.classList.add('active');
+            overlay.classList.add('active');
             document.body.style.overflow = 'hidden';
         }
 
         function closeArticleModal() {
-            document.getElementById('articleModal').classList.remove('active');
-            document.getElementById('modalOverlay').classList.remove('active');
+            const modal = document.getElementById('articleModal');
+            const overlay = document.getElementById('modalOverlay');
+            if (modal) modal.classList.remove('active');
+            if (overlay) overlay.classList.remove('active');
             document.body.style.overflow = '';
         }
 
