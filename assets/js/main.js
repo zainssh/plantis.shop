@@ -720,9 +720,10 @@
             toast.innerHTML = `
                 <div class="toast-content toast-${typeClass}">
                     <i class="fas ${icon}"></i>
-                    <span>${message}</span>
+                    <span class="toast-message"></span>
                 </div>
             `;
+            toast.querySelector('.toast-message').textContent = message;
             
             toast.classList.add('show');
             
