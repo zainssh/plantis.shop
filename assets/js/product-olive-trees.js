@@ -39,15 +39,18 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // Request catalog button
-    document.getElementById('requestCatalog').addEventListener('click', function() {
-        const email = prompt("Veuillez entrer votre email pour recevoir le catalogue PDF:");
-        if (email && email.includes('@')) {
-            showNotification('Catalogue envoyé à ' + email, 'success');
-            // Here you would normally send the email to your server
-        } else if (email !== null) {
-            showNotification('Veuillez entrer un email valide', 'error');
-        }
-    });
+    const requestCatalogBtn = document.getElementById('requestCatalog');
+    if (requestCatalogBtn) {
+        requestCatalogBtn.addEventListener('click', function() {
+            const email = prompt("Veuillez entrer votre email pour recevoir le catalogue PDF:");
+            if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showNotification('Catalogue envoyé à ' + email, 'success');
+                // Here you would normally send the email to your server
+            } else if (email !== null) {
+                showNotification('Veuillez entrer un email valide', 'error');
+            }
+        });
+    }
 
     // Function to change main image
     window.changeMainImage = function(src, alt) {
@@ -59,12 +62,15 @@ document.addEventListener('DOMContentLoaded', function() {
     // Function to show notification
     function showNotification(message, type) {
         const toast = document.getElementById('notificationToast');
+        if (!toast) return;
+        const icon = type === 'success' ? 'check-circle' : 'exclamation-circle';
         toast.innerHTML = `
             <div class="toast-content toast-${type}">
-                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
-                <span>${message}</span>
+                <i class="fas fa-${icon}"></i>
+                <span class="toast-message"></span>
             </div>
         `;
+        toast.querySelector('.toast-message').textContent = message;
         toast.classList.add('show');
         setTimeout(() => toast.classList.remove('show'), 3000);
     }
