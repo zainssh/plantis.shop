@@ -40,7 +40,7 @@
                     "assets/images/olive-gallery-21.jpeg",
                     "assets/images/olive-gallery-23.jpeg",
                     "assets/images/olive-gallery-19.jpeg",
-                    "assets/images/olive-gallery-18.jpeg",
+                    "assets/images/olive-gallery-18.webp",
                     "assets/images/olive-gallery-17.jpeg",
                     "assets/images/olive-gallery-20.jpeg",
                     "assets/images/olive-gallery-16.jpeg",

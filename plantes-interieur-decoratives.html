@@ -1,254 +1,242 @@
 <!DOCTYPE html>
-<html lang="fr" dir="ltr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    <title>Plantes d'Intérieur et Décoratives | Plantes Shop</title>
-    <meta name="description" content="Découvrez notre sélection de plantes d'intérieur et décoratives pour embellir votre maison. Livraison dans tout le Maroc.">
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <link rel="stylesheet" href="assets/css/style.css">
-</head>
-<body>
-    <!-- Header -->
-    <header class="header" id="header">
-        <div class="header-container">
-            <!-- Logo -->
-            <a href="index.html#home" class="logo">
-                <img src="assets/images/Emblem Style Logo for Plantes Shop (1).png" alt="Plantes Shop Logo" class="logo-img">
-                <div class="logo-text-container">
-                    <span class="logo-text">Plantes Shop</span>
-                    <span class="logo-slogan" data-translate-key="logo_slogan">Votre Oasis Verte</span>
-                </div>
-            </a>
-            
-            <!-- Desktop Navigation -->
-            <nav class="nav-desktop" aria-label="Navigation principale">
-                <ul class="nav-links">
-                    <li><a href="index.html#home" class="nav-link active" data-translate-key="nav_home"><i class="fas fa-home"></i> Accueil</a></li>
-                    <li><a href="index.html#products" class="nav-link" data-translate-key="nav_products"><i class="fas fa-leaf"></i> Produits</a></li>
-                    <li><a href="index.html#services" class="nav-link" data-translate-key="nav_services"><i class="fas fa-concierge-bell"></i> Services</a></li>
-                    <li><a href="index.html#blog" class="nav-link" data-translate-key="nav_blog"><i class="fas fa-newspaper"></i> Blog</a></li>
-                    <li><a href="index.html#contact" class="nav-link" data-translate-key="nav_contact"><i class="fas fa-phone"></i> Contact</a></li>
-                </ul>
-            </nav>
-            
-            <!-- Header Actions -->
-            <div class="header-actions">
-                
-                <!-- Language Selector -->
-                <div class="language-selector">
-                    <button class="language-btn" aria-label="Changer la langue">
-                        <i class="fas fa-globe"></i>
-                        <span>FR</span>
-                        <i class="fas fa-chevron-down"></i>
-                    </button>
-                    <div class="language-dropdown">
-                        <div class="language-option" onclick="changeLanguage('fr')" data-translate-key="lang_fr">
-                            <span>🇫🇷</span> Français
-                        </div>
-                        <div class="language-option" onclick="changeLanguage('ar')" data-translate-key="lang_ar">
-                            <span>🇲🇦</span> العربية
-                        </div>
-                        <div class="language-option" onclick="changeLanguage('en')" data-translate-key="lang_en">
-                            <span>🇬🇧</span> English
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Mobile Menu Button -->
-                <button class="mobile-menu-btn" id="mobileMenuButton" aria-label="Menu mobile">
-                    <i class="fas fa-bars"></i>
-                </button>
-            </div>
-        </div>
-        
-        <!-- Mobile Navigation -->
-        <div class="mobile-nav" id="mobileNav">
-            <div class="mobile-nav-header">
-                <h3 data-translate-key="mobile_menu_title">Menu</h3>
-                <button class="mobile-menu-btn" id="closeMobileMenu">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-            
-            <div class="mobile-nav-links">
-                <a href="index.html#home" class="mobile-nav-link active" data-translate-key="mobile_home">Accueil</a>
-                <a href="index.html#products" class="mobile-nav-link" data-translate-key="mobile_products">Produits</a>
-                <a href="index.html#services" class="mobile-nav-link" data-translate-key="mobile_services">Services</a>
-                <a href="index.html#blog" class="mobile-nav-link" data-translate-key="mobile_blog">Blog</a>
-                <a href="index.html#contact" class="mobile-nav-link" data-translate-key="mobile_contact">Contact</a>
-                <div class="mobile-language-selector" style="margin-top: 1rem; padding: 1rem; border-top: 1px solid var(--gray-200);">
-                    <div class="language-option" onclick="changeLanguage('fr')" data-translate-key="lang_fr">
-                        <span>🇫🇷</span> Français
-                    </div>
-                    <div class="language-option" onclick="changeLanguage('ar')" data-translate-key="lang_ar">
-                        <span>🇲🇦</span> العربية
-                    </div>
-                    <div class="language-option" onclick="changeLanguage('en')" data-translate-key="lang_en">
-                        <span>🇬🇧</span> English
-                    </div>
-                </div>
-            </div>
-            
 
-            
-            <div class="mobile-nav-footer">
-                <a href="tel:+212661193752" data-phone-link="true" class="btn btn-outline btn-full" data-translate-key="mobile_call_us">
-                    <i class="fas fa-phone"></i> Appelez-nous
+<html dir="ltr" lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" name="viewport"/>
+<title>Plantes d'Intérieur et Décoratives | Plantes Shop</title>
+<meta content="Découvrez notre sélection de plantes d'intérieur et décoratives pour embellir votre maison. Livraison dans tout le Maroc." name="description"/>
+<link href="favicon.ico" rel="icon" type="image/x-icon"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Playfair+Display:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Font Awesome -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="assets/css/style.css" rel="stylesheet"/>
+<meta content="Plantes d'Intérieur et Décoratives | Plantes Shop" property="og:title"/><meta content="Découvrez notre sélection de plantes d'intérieur et décoratives pour embellir votre maison. Livraison dans tout le Maroc." property="og:description"/><meta content="https://plantes.shop/assets/images/Emblem Style Logo for Plantes Shop (1).png" property="og:image"/><meta content="https://plantes.shop/plantes-interieur-decoratives.html" property="og:url"/><meta content="website" property="og:type"/><meta content="summary_large_image" name="twitter:card"/><meta content="Plantes d'Intérieur et Décoratives | Plantes Shop" name="twitter:title"/><meta content="Découvrez notre sélection de plantes d'intérieur et décoratives pour embellir votre maison. Livraison dans tout le Maroc." name="twitter:description"/><meta content="https://plantes.shop/assets/images/Emblem Style Logo for Plantes Shop (1).png" name="twitter:image"/><meta content="https://plantes.shop/plantes-interieur-decoratives.html" name="twitter:url"/><link href="https://plantes.shop/plantes-interieur-decoratives.html" rel="canonical"/><link href="https://plantes.shop/plantes-interieur-decoratives.html?lang=fr" hreflang="fr" rel="alternate"/><link href="https://plantes.shop/plantes-interieur-decoratives.html?lang=ar" hreflang="ar" rel="alternate"/><link href="https://plantes.shop/plantes-interieur-decoratives.html?lang=en" hreflang="en" rel="alternate"/><link href="https://plantes.shop/plantes-interieur-decoratives.html" hreflang="x-default" rel="alternate"/></head>
+<body>
+<!-- Header -->
+<header class="header" id="header">
+<div class="header-container">
+<!-- Logo -->
+<a class="logo" href="index.html#home">
+<img alt="Plantes Shop Logo" class="logo-img" src="assets/images/Emblem Style Logo for Plantes Shop (1).png"/>
+<div class="logo-text-container">
+<span class="logo-text">Plantes Shop</span>
+<span class="logo-slogan" data-translate-key="logo_slogan">Votre Oasis Verte</span>
+</div>
+</a>
+<!-- Desktop Navigation -->
+<nav aria-label="Navigation principale" class="nav-desktop">
+<ul class="nav-links">
+<li><a class="nav-link active" data-translate-key="nav_home" href="index.html#home"><i class="fas fa-home"></i> Accueil</a></li>
+<li><a class="nav-link" data-translate-key="nav_products" href="index.html#products"><i class="fas fa-leaf"></i> Produits</a></li>
+<li><a class="nav-link" data-translate-key="nav_services" href="index.html#services"><i class="fas fa-concierge-bell"></i> Services</a></li>
+<li><a class="nav-link" data-translate-key="nav_blog" href="index.html#blog"><i class="fas fa-newspaper"></i> Blog</a></li>
+<li><a class="nav-link" data-translate-key="nav_contact" href="index.html#contact"><i class="fas fa-phone"></i> Contact</a></li>
+</ul>
+</nav>
+<!-- Header Actions -->
+<div class="header-actions">
+<!-- Language Selector -->
+<div class="language-selector">
+<button aria-label="Changer la langue" class="language-btn">
+<i class="fas fa-globe"></i>
+<span>FR</span>
+<i class="fas fa-chevron-down"></i>
+</button>
+<div class="language-dropdown">
+<div class="language-option" data-translate-key="lang_fr" onclick="changeLanguage('fr')">
+<span>🇫🇷</span> Français
+                        </div>
+<div class="language-option" data-translate-key="lang_ar" onclick="changeLanguage('ar')">
+<span>🇲🇦</span> العربية
+                        </div>
+<div class="language-option" data-translate-key="lang_en" onclick="changeLanguage('en')">
+<span>🇬🇧</span> English
+                        </div>
+</div>
+</div>
+<!-- Mobile Menu Button -->
+<button aria-label="Menu mobile" class="mobile-menu-btn" id="mobileMenuButton">
+<i class="fas fa-bars"></i>
+</button>
+</div>
+</div>
+<!-- Mobile Navigation -->
+<div class="mobile-nav" id="mobileNav">
+<div class="mobile-nav-header">
+<h3 data-translate-key="mobile_menu_title">Menu</h3>
+<button class="mobile-menu-btn" id="closeMobileMenu">
+<i class="fas fa-times"></i>
+</button>
+</div>
+<div class="mobile-nav-links">
+<a class="mobile-nav-link active" data-translate-key="mobile_home" href="index.html#home">Accueil</a>
+<a class="mobile-nav-link" data-translate-key="mobile_products" href="index.html#products">Produits</a>
+<a class="mobile-nav-link" data-translate-key="mobile_services" href="index.html#services">Services</a>
+<a class="mobile-nav-link" data-translate-key="mobile_blog" href="index.html#blog">Blog</a>
+<a class="mobile-nav-link" data-translate-key="mobile_contact" href="index.html#contact">Contact</a>
+<div class="mobile-language-selector" style="margin-top: 1rem; padding: 1rem; border-top: 1px solid var(--gray-200);">
+<div class="language-option" data-translate-key="lang_fr" onclick="changeLanguage('fr')">
+<span>🇫🇷</span> Français
+                    </div>
+<div class="language-option" data-translate-key="lang_ar" onclick="changeLanguage('ar')">
+<span>🇲🇦</span> العربية
+                    </div>
+<div class="language-option" data-translate-key="lang_en" onclick="changeLanguage('en')">
+<span>🇬🇧</span> English
+                    </div>
+</div>
+</div>
+<div class="mobile-nav-footer">
+<a class="btn btn-outline btn-full" data-phone-link="true" data-translate-key="mobile_call_us" href="tel:+212661193752">
+<i class="fas fa-phone"></i> Appelez-nous
                 </a>
-                <a href="https://wa.me/212763594862" data-whatsapp-link="true" target="_blank" class="btn btn-primary btn-full" style="margin-top: 1rem;" data-translate-key="mobile_whatsapp">
-                    <i class="fab fa-whatsapp"></i> WhatsApp
+<a class="btn btn-primary btn-full" data-translate-key="mobile_whatsapp" data-whatsapp-link="true" href="https://wa.me/212763594862" style="margin-top: 1rem;" target="_blank">
+<i class="fab fa-whatsapp"></i> WhatsApp
                 </a>
-            </div>
-        </div>
-    </header>
-    
-    <main id="main-content">
-        <section class="section-padding">
-            <div class="container">
-                <div class="section-title">
-                    <h2 data-translate-key="indoor_title">Plantes d'Intérieur et Décoratives</h2>
-                    <p data-translate-key="indoor_description">Purifiez votre air et ajoutez une touche de nature à votre intérieur avec nos plantes décoratives.</p>
-                </div>
-                <div class="products-grid">
-                    <!-- Product 2: Yucca -->
-                    <div class="product-card">
-                        <div class="product-image">
-                            <img src="assets/images/WhatsApp Image 2026-01-01 at 18.24.28.jpeg" alt="Yucca elephantipes ( pied d’éléphant )">
-                        </div>
-                        <div class="product-content">
-                            <h3 class="product-title" data-translate-key="product_yucca">Yucca elephantipes</h3>
-                            <span class="product-price" data-translate-key="price_from">À partir de</span> 349 MAD</span>
-                            <a href="product-yucca-elephantipes.html" class="btn btn-primary btn-small"><i class="fas fa-eye"></i> <span data-translate-key="discover_button">Découvrir</span></a>
-                        </div>
-                    </div>
-                    <!-- Product 5: Strelitzia -->
-                    <div class="product-card">
-                        <div class="product-image">
-                            <img src="assets/images/WhatsApp Image 2025-12-25 at 19.53.25.jpeg" alt="Strelitzia Augusta (Faux Bananier)">
-                        </div>
-                        <div class="product-content">
-                            <h3 class="product-title" data-translate-key="product_strelitzia_augusta">Strelitzia Augusta</h3>
-                            <span class="product-price" data-translate-key="price_from">À partir de</span> 399 MAD</span>
-                            <a href="product-strelitzia-augusta.html" class="btn btn-primary btn-small"><i class="fas fa-eye"></i> <span data-translate-key="discover_button">Découvrir</span></a>
-                        </div>
-                    </div>
-                    <!-- Product 6: Dracena -->
-                    <div class="product-card">
-                        <div class="product-image">
-                             <img src="assets/images/WhatsApp Image 2025-12-25 at 20.22.43 (4).jpeg" alt="Dracena indivisa dragona">
-                        </div>
-                        <div class="product-content">
-                            <h3 class="product-title" data-translate-key="product_dracena_indivisa">Dracena indivisa dragona</h3>
-                            <span class="product-price" data-translate-key="price_from">À partir de</span> 349 MAD</span>
-                            <a href="product-dracena-indivisa-dragona.html" class="btn btn-primary btn-small"><i class="fas fa-eye"></i> <span data-translate-key="discover_button">Découvrir</span></a>
-                        </div>
-                    </div>
-                    <!-- New Product 1 -->
-                    <div class="product-card">
-                        <div class="product-image">
-                            <img src="assets/images/WhatsApp Image 2025-12-31 at 17.04.36.jpeg" alt="philodendron selloum">
-                        </div>
-                        <div class="product-content">
-                            <h3 class="product-title" data-translate-key="product_philodendron">philodendron selloum</h3>
-                            <span class="product-price" data-translate-key="price_from">À partir de</span> 249 MAD</span>
-                            <a href="product-philodendron-selloum.html" class="btn btn-primary btn-small"><i class="fas fa-eye"></i> <span data-translate-key="discover_button">Découvrir</span></a>
-                        </div>
-                    </div>
-                    <!-- New Product 3 -->
-                    <div class="product-card">
-                        <div class="product-image">
-                            <img src="assets/images/WhatsApp Image 2025-12-31 at 17.08.55 (2).jpeg" alt="CORDYLINE australis 'Red Star'">
-                        </div>
-                        <div class="product-content">
-                            <h3 class="product-title" data-translate-key="product_cordyline">CORDYLINE australis 'Red Star'</h3>
-                            <span class="product-price" data-translate-key="price_from">À partir de</span> 249 MAD</span>
-                            <a href="product-CORDYLINE-australis.html" class="btn btn-primary btn-small"><i class="fas fa-eye"></i> <span data-translate-key="discover_button">Découvrir</span></a>
-                        </div>
-                    </div>
-                    <!-- New Product 15 -->
-                    <div class="product-card">
-                        <div class="product-image">
-                            <img src="assets/images/WhatsApp Image 2025-12-31 at 17.09.06 (2).jpeg" alt="strelitzia nicolai">
-                        </div>
-                        <div class="product-content">
-                            <h3 class="product-title" data-translate-key="product_strelitzia_nicolai">strelitzia nicolai</h3>
-                            <span class="product-price" data-translate-key="price_from">À partir de</span> 149 MAD</span>
-                            <a href="product-strelitzia-nicolai.html" class="btn btn-primary btn-small"><i class="fas fa-eye"></i> <span data-translate-key="discover_button">Découvrir</span></a>
-                        </div>
-                    </div>
-                    <!-- New Product 19 -->
-                    <div class="product-card">
-                        <div class="product-image">
-                            <img src="assets/images/WhatsApp Image 2026-01-01 at 17.13.01.jpeg" alt="Sanverieria trifaciata">
-                        </div>
-                        <div class="product-content">
-                            <h3 class="product-title" data-translate-key="product_sansevieria">Sanverieria trifaciata</h3>
-                            <span class="product-price" data-translate-key="price_from">À partir de</span> 99 MAD</span>
-                            <a href="product-Sanverieria-trifaciata.html" class="btn btn-primary btn-small"><i class="fas fa-eye"></i> <span data-translate-key="discover_button">Découvrir</span></a>
-                        </div>
-                    </div>
-                    <!-- New Product 16 -->
-                    <div class="product-card">
-                        <div class="product-image">
-                            <img src="assets/images/WhatsApp Image 2025-12-31 at 17.09.07.jpeg" alt="codiaeum variegatum">
-                        </div>
-                        <div class="product-content">
-                            <h3 class="product-title" data-translate-key="product_codiaeum">codiaeum variegatum</h3>
-                            <span class="product-price" data-translate-key="price_from">À partir de</span> 149 MAD</span>
-                            <a href="product-codiaeum-variegatum.html" class="btn btn-primary btn-small"><i class="fas fa-eye"></i> <span data-translate-key="discover_button">Découvrir</span></a>
-                        </div>
-                    </div>
-                    <!-- New Product 18 -->
-                    <div class="product-card">
-                        <div class="product-image">
-                            <img src="assets/images/WhatsApp Image 2026-01-01 at 19.03.27.jpeg" alt="Crotone Hawaï">
-                        </div>
-                        <div class="product-content">
-                            <h3 class="product-title" data-translate-key="product_crotone">Crotone Hawaï</h3>
-                            <span class="product-price" data-translate-key="price_from">À partir de</span> 249 MAD</span>
-                            <a href="Crotone-Hawai.html" class="btn btn-primary btn-small"><i class="fas fa-eye"></i> <span data-translate-key="discover_button">Découvrir</span></a>
-                        </div>
-                    </div>
-                     <div class="product-card">
-                        <div class="product-image">
-                            <img src="assets/images/WhatsApp Image 2026-01-01 at 19.02.32.jpeg" alt="Ojinia">
-                        </div>
-                        <div class="product-content">
-                            <h3 class="product-title" data-translate-key="product_ojinia">Ojinia</h3>
-                            <span class="product-price" data-translate-key="price_from">À partir de</span> 149 MAD</span>
-                            <a href="product-Ojinia.html" class="btn btn-primary btn-small"><i class="fas fa-eye"></i> <span data-translate-key="discover_button">Découvrir</span></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-    
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-social" style="margin-bottom: 2rem; text-align: center;">
-                <h3 data-translate-key="visit_us_social" style="margin-bottom: 1rem;">زورونا على مواقع التواصل</h3>
-                <div class="social-links" style="justify-content: center; margin-top: 0;">
-                    <a href="#" class="social-link" data-facebook-link="true" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#" class="social-link" data-instagram-link="true" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="#" class="social-link" data-tiktok-link="true" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2024 Plantes Shop. Tous droits réservés.</p>
-            </div>
-        </div>
-    </footer>
+</div>
+</div>
+</header>
+<main id="main-content">
+<section class="section-padding">
+<div class="container">
+<div class="section-title">
+<h2 data-translate-key="indoor_title">Plantes d'Intérieur et Décoratives</h2>
+<p data-translate-key="indoor_description">Purifiez votre air et ajoutez une touche de nature à votre intérieur avec nos plantes décoratives.</p>
+</div>
+<div class="products-grid">
+<!-- Product 2: Yucca -->
+<div class="product-card">
+<div class="product-image">
+<img alt="Yucca elephantipes ( pied d’éléphant )" src="assets/images/WhatsApp Image 2026-01-01 at 18.24.28.jpeg"/>
+</div>
+<div class="product-content">
+<h3 class="product-title" data-translate-key="product_yucca">Yucca elephantipes</h3>
+<span class="product-price" data-translate-key="price_from">À partir de</span> 349 MAD
+<a class="btn btn-primary btn-small" href="product-yucca-elephantipes.html"><i class="fas fa-eye"></i> <span data-translate-key="discover_button">Découvrir</span></a>
+</div>
+</div>
+<!-- Product 5: Strelitzia -->
+<div class="product-card">
+<div class="product-image">
+<img alt="Strelitzia Augusta (Faux Bananier)" src="assets/images/WhatsApp Image 2025-12-25 at 19.53.25.jpeg"/>
+</div>
+<div class="product-content">
+<h3 class="product-title" data-translate-key="product_strelitzia_augusta">Strelitzia Augusta</h3>
+<span class="product-price" data-translate-key="price_from">À partir de</span> 399 MAD
+<a class="btn btn-primary btn-small" href="product-strelitzia-augusta.html"><i class="fas fa-eye"></i> <span data-translate-key="discover_button">Découvrir</span></a>
+</div>
+</div>
+<!-- Product 6: Dracena -->
+<div class="product-card">
+<div class="product-image">
+<img alt="Dracena indivisa dragona" src="assets/images/WhatsApp Image 2025-12-25 at 20.22.43 (4).jpeg"/>
+</div>
+<div class="product-content">
+<h3 class="product-title" data-translate-key="product_dracena_indivisa">Dracena indivisa dragona</h3>
+<span class="product-price" data-translate-key="price_from">À partir de</span> 349 MAD
+<a class="btn btn-primary btn-small" href="product-dracena-indivisa-dragona.html"><i class="fas fa-eye"></i> <span data-translate-key="discover_button">Découvrir</span></a>
+</div>
+</div>
+<!-- New Product 1 -->
+<div class="product-card">
+<div class="product-image">
+<img alt="philodendron selloum" src="assets/images/WhatsApp Image 2025-12-31 at 17.04.36.jpeg"/>
+</div>
+<div class="product-content">
+<h3 class="product-title" data-translate-key="product_philodendron">philodendron selloum</h3>
+<span class="product-price" data-translate-key="price_from">À partir de</span> 249 MAD
+<a class="btn btn-primary btn-small" href="product-philodendron-selloum.html"><i class="fas fa-eye"></i> <span data-translate-key="discover_button">Découvrir</span></a>
+</div>
+</div>
+<!-- New Product 3 -->
+<div class="product-card">
+<div class="product-image">
+<img alt="CORDYLINE australis 'Red Star'" src="assets/images/WhatsApp Image 2025-12-31 at 17.08.55 (2).jpeg"/>
+</div>
+<div class="product-content">
+<h3 class="product-title" data-translate-key="product_cordyline">CORDYLINE australis 'Red Star'</h3>
+<span class="product-price" data-translate-key="price_from">À partir de</span> 249 MAD
+<a class="btn btn-primary btn-small" href="product-CORDYLINE-australis.html"><i class="fas fa-eye"></i> <span data-translate-key="discover_button">Découvrir</span></a>
+</div>
+</div>
+<!-- New Product 15 -->
+<div class="product-card">
+<div class="product-image">
+<img alt="strelitzia nicolai" src="assets/images/WhatsApp Image 2025-12-31 at 17.09.06 (2).jpeg"/>
+</div>
+<div class="product-content">
+<h3 class="product-title" data-translate-key="product_strelitzia_nicolai">strelitzia nicolai</h3>
+<span class="product-price" data-translate-key="price_from">À partir de</span> 149 MAD
+<a class="btn btn-primary btn-small" href="product-strelitzia-nicolai.html"><i class="fas fa-eye"></i> <span data-translate-key="discover_button">Découvrir</span></a>
+</div>
+</div>
+<!-- New Product 19 -->
+<div class="product-card">
+<div class="product-image">
+<img alt="Sanverieria trifaciata" src="assets/images/WhatsApp Image 2026-01-01 at 17.13.01.jpeg"/>
+</div>
+<div class="product-content">
+<h3 class="product-title" data-translate-key="product_sansevieria">Sanverieria trifaciata</h3>
+<span class="product-price" data-translate-key="price_from">À partir de</span> 99 MAD
+<a class="btn btn-primary btn-small" href="product-Sanverieria-trifaciata.html"><i class="fas fa-eye"></i> <span data-translate-key="discover_button">Découvrir</span></a>
+</div>
+</div>
+<!-- New Product 16 -->
+<div class="product-card">
+<div class="product-image">
+<img alt="codiaeum variegatum" src="assets/images/WhatsApp Image 2025-12-31 at 17.09.07.jpeg"/>
+</div>
+<div class="product-content">
+<h3 class="product-title" data-translate-key="product_codiaeum">codiaeum variegatum</h3>
+<span class="product-price" data-translate-key="price_from">À partir de</span> 149 MAD
+<a class="btn btn-primary btn-small" href="product-codiaeum-variegatum.html"><i class="fas fa-eye"></i> <span data-translate-key="discover_button">Découvrir</span></a>
+</div>
+</div>
+<!-- New Product 18 -->
+<div class="product-card">
+<div class="product-image">
+<img alt="Crotone Hawaï" src="assets/images/WhatsApp Image 2026-01-01 at 19.03.27.jpeg"/>
+</div>
+<div class="product-content">
+<h3 class="product-title" data-translate-key="product_crotone">Crotone Hawaï</h3>
+<span class="product-price" data-translate-key="price_from">À partir de</span> 249 MAD
+<a class="btn btn-primary btn-small" href="Crotone-Hawai.html"><i class="fas fa-eye"></i> <span data-translate-key="discover_button">Découvrir</span></a>
+</div>
+</div>
+<div class="product-card">
+<div class="product-image">
+<img alt="Ojinia" src="assets/images/WhatsApp Image 2026-01-01 at 19.02.32.jpeg"/>
+</div>
+<div class="product-content">
+<h3 class="product-title" data-translate-key="product_ojinia">Ojinia</h3>
+<span class="product-price" data-translate-key="price_from">À partir de</span> 149 MAD
+<a class="btn btn-primary btn-small" href="product-Ojinia.html"><i class="fas fa-eye"></i> <span data-translate-key="discover_button">Découvrir</span></a>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="footer">
+<div class="container">
+<div class="footer-social" style="margin-bottom: 2rem; text-align: center;">
+<h3 data-translate-key="visit_us_social" style="margin-bottom: 1rem;">زورونا على مواقع التواصل</h3>
+<div class="social-links" style="justify-content: center; margin-top: 0;">
+<a aria-label="Facebook" class="social-link" data-facebook-link="true" href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+<a aria-label="Instagram" class="social-link" data-instagram-link="true" href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+<a aria-label="TikTok" class="social-link" data-tiktok-link="true" href="#" target="_blank"><i class="fab fa-tiktok"></i></a>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2024 Plantes Shop. Tous droits réservés.</p>
+</div>
+</div>
+</footer>
+<script src="assets/js/main.js"></script>
 </body>
 </html>
