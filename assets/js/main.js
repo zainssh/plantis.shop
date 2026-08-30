@@ -865,4 +865,28 @@
         window.openArticleModal = openArticleModal;
         window.closeArticleModal = closeArticleModal;
 
+        // ============================================
+        // EXPORTS POUR LES TESTS (Node/CommonJS uniquement)
+        // ============================================
+        if (typeof module !== 'undefined' && module.exports) {
+            module.exports = {
+                CONTACT_INFO,
+                CONFIG,
+                PRODUCTS,
+                ARTICLES,
+                TRANSLATIONS,
+                state,
+                formatPrice,
+                generateStars,
+                getCategoryName,
+                isValidEmail,
+                showNotification,
+                changeLanguage,
+                updateLanguage,
+                updateContactInfo,
+                initializeOliveShowcase,
+                openArticleModal,
+                closeArticleModal
+            };
+        }
     
