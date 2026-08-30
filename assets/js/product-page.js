@@ -18,13 +18,14 @@ document.addEventListener('DOMContentLoaded', function() {
     document.querySelectorAll('.faq-question').forEach(question => {
         question.addEventListener('click', function() {
             const item = this.closest('.faq-item');
-            item.classList.toggle('active');
+            if (item) item.classList.toggle('active');
         });
     });
 
     // Function to change main image
     window.changeMainImage = function(src, alt) {
         const mainImage = document.getElementById('mainProductImage');
+        if (!mainImage) return;
         mainImage.src = src;
         mainImage.alt = alt;
     };
@@ -60,7 +61,9 @@ document.addEventListener('DOMContentLoaded', function() {
     if (typeof CONTACT_INFO !== 'undefined') {
         updateContactLinks();
     } else {
-        // If main.js loads after this script, wait for it
+        // If main.js loads after this script, wait for it to signal readiness.
+        // Surface the missing dependency so the failure is not swallowed silently.
+        console.error('CONTACT_INFO is not defined yet; deferring contact link setup. Ensure main.js is loaded before product-page.js.');
         document.addEventListener('contactInfoLoaded', updateContactLinks);
     }
 });
